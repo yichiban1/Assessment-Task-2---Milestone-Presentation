@@ -1,0 +1,88 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: #111;
+  color: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+#poem {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 3rem;
+}
+.col {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.line {
+  font-size: 2.4rem;
+  cursor: pointer;
+  transition: color 0.3s;
+  animation: float 12s infinite ease-in-out;
+  position: relative;
+}
+.line:nth-child(odd) {
+  animation-duration: 10s;
+}
+.line:nth-child(even) {
+  animation-duration: 14s;
+}
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, -10px);
+  }
+  50% {
+    transform: translate(-1px, -20px);
+  }
+  75% {
+    transform: translate(-2px, -8px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+.line:hover {
+  color: #ffcc00;
+}
+
+/* English fade-in container */
+/* English horizontal - placed to the right of Chinese, no rotation, fade in */
+.english-overlay {
+  position: absolute;
+  left: 100%; /* Close to the right side of Chinese */
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 1.2rem; /* Smaller than Chinese */
+  letter-spacing: 0.02em;
+  color: #ffcc00;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  writing-mode: horizontal-tb;
+}
+.english-overlay.show {
+  opacity: 1;
+}
+
+#controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+}
+button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+}
